@@ -1,0 +1,232 @@
+{{template "layouts.app" .}}
+
+{{define "head"}}{{head "Profile Settings"}}{{end}}
+
+{{define "page_title"}}Profile Settings{{end}}
+
+{{define "content"}}
+<div class="mx-auto max-w-4xl space-y-5">
+    <div>
+        <h2 class="text-lg font-bold tracking-tight text-heading">Account &amp; Security</h2>
+        <p class="text-xs text-muted-foreground">Manage your profile information, password, and account settings.</p>
+    </div>
+
+    {{/* 1. Profile Information Card */}}
+    <section
+        class="kova-card rounded-xl p-5"
+        x-data="profileInfoForm('{{route `profile.update`}}', '{{.User.Name}}', '{{.User.Email}}')"
+    >
+        <div class="border-b border-border pb-3">
+            <h3 class="text-sm font-semibold text-heading">Profile Information</h3>
+            <p class="mt-0.5 text-xs text-muted-foreground">Update your display name and email address.</p>
+        </div>
+
+        <div
+            x-show="savedMessage"
+            x-cloak
+            x-text="savedMessage"
+            class="mt-4 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs font-medium text-success"
+        ></div>
+        <div
+            x-show="generalError"
+            x-cloak
+            x-text="generalError"
+            class="mt-4 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"
+        ></div>
+
+        <form @submit.prevent="submit" class="mt-4 grid gap-4 sm:grid-cols-2" novalidate>
+            <div>
+                <label for="profile_name" class="mb-1.5 block text-xs font-semibold text-subheading">Name</label>
+                <input
+                    id="profile_name"
+                    name="name"
+                    type="text"
+                    required
+                    x-model="name"
+                    class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                >
+                <p x-show="firstError('name')" x-cloak x-text="firstError('name')" class="mt-1 text-xs text-destructive"></p>
+            </div>
+
+            <div>
+                <label for="profile_email" class="mb-1.5 block text-xs font-semibold text-subheading">Email</label>
+                <input
+                    id="profile_email"
+                    name="email"
+                    type="email"
+                    required
+                    x-model="email"
+                    class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                >
+                <p x-show="firstError('email')" x-cloak x-text="firstError('email')" class="mt-1 text-xs text-destructive"></p>
+            </div>
+
+            <div class="flex items-center justify-end sm:col-span-2">
+                <button
+                    type="submit"
+                    :disabled="submitting"
+                    class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-xs transition hover:opacity-95 disabled:opacity-60"
+                >
+                    <span x-show="!submitting">Save Changes</span>
+                    <span x-show="submitting" x-cloak>Saving...</span>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    {{/* 2. Update Password Card */}}
+    <section
+        class="kova-card rounded-xl p-5"
+        x-data="passwordUpdateForm('{{route `profile.password.update`}}')"
+    >
+        <div class="border-b border-border pb-3">
+            <h3 class="text-sm font-semibold text-heading">Update Password</h3>
+            <p class="mt-0.5 text-xs text-muted-foreground">Use a strong password of at least 8 characters to keep your account secure.</p>
+        </div>
+
+        <div
+            x-show="savedMessage"
+            x-cloak
+            x-text="savedMessage"
+            class="mt-4 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs font-medium text-success"
+        ></div>
+        <div
+            x-show="generalError"
+            x-cloak
+            x-text="generalError"
+            class="mt-4 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"
+        ></div>
+
+        <form @submit.prevent="submit" class="mt-4 space-y-4" novalidate>
+            <div class="max-w-md">
+                <label for="current_password" class="mb-1.5 block text-xs font-semibold text-subheading">Current password</label>
+                <input
+                    id="current_password"
+                    name="current_password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    x-model="current_password"
+                    class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                >
+                <p x-show="firstError('current_password')" x-cloak x-text="firstError('current_password')" class="mt-1 text-xs text-destructive"></p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="new_password" class="mb-1.5 block text-xs font-semibold text-subheading">New password</label>
+                    <input
+                        id="new_password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        x-model="password"
+                        class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    >
+                    <p x-show="firstError('password')" x-cloak x-text="firstError('password')" class="mt-1 text-xs text-destructive"></p>
+                </div>
+
+                <div>
+                    <label for="new_password_confirmation" class="mb-1.5 block text-xs font-semibold text-subheading">Confirm new password</label>
+                    <input
+                        id="new_password_confirmation"
+                        name="password_confirmation"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        x-model="password_confirmation"
+                        class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    >
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end">
+                <button
+                    type="submit"
+                    :disabled="submitting"
+                    class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-xs transition hover:opacity-95 disabled:opacity-60"
+                >
+                    <span x-show="!submitting">Update Password</span>
+                    <span x-show="submitting" x-cloak>Updating...</span>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    {{/* 3. Danger Zone: Delete Account */}}
+    <section
+        class="kova-card rounded-xl border-destructive/30 p-5"
+        x-data="deleteAccountForm('{{route `profile.destroy`}}')"
+    >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h3 class="text-sm font-semibold text-destructive">Delete Account</h3>
+                <p class="mt-0.5 text-xs text-muted-foreground">Permanently delete your account and all associated session data.</p>
+            </div>
+            <button
+                type="button"
+                @click="open = true"
+                class="cursor-pointer rounded-lg bg-destructive px-3.5 py-2 text-xs font-semibold text-destructive-foreground transition hover:opacity-90"
+            >
+                Delete Account
+            </button>
+        </div>
+
+        {{/* Confirmation Modal */}}
+        <div
+            x-show="open"
+            x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
+        >
+            <div @click.outside="open = false" class="kova-card w-full max-w-md rounded-2xl p-6">
+                <h4 class="text-base font-bold text-heading">Confirm account deletion</h4>
+                <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    This action cannot be undone. Enter your current password to permanently delete your account.
+                </p>
+
+                <div
+                    x-show="generalError"
+                    x-cloak
+                    x-text="generalError"
+                    class="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"
+                ></div>
+
+                <form @submit.prevent="submit" class="mt-4 space-y-4" novalidate>
+                    <div>
+                        <label for="delete_password" class="mb-1.5 block text-xs font-semibold text-subheading">Password</label>
+                        <input
+                            id="delete_password"
+                            name="password"
+                            type="password"
+                            required
+                            x-model="password"
+                            placeholder="Enter your password"
+                            class="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-destructive focus:outline-none focus:ring-2 focus:ring-destructive/20"
+                        >
+                        <p x-show="firstError('password')" x-cloak x-text="firstError('password')" class="mt-1 text-xs text-destructive"></p>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2">
+                        <button
+                            type="button"
+                            @click="open = false"
+                            class="cursor-pointer rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-subheading hover:bg-muted"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            :disabled="submitting"
+                            class="cursor-pointer rounded-lg bg-destructive px-3.5 py-2 text-xs font-semibold text-destructive-foreground hover:opacity-90 disabled:opacity-60"
+                        >
+                            <span x-show="!submitting">Delete Permanently</span>
+                            <span x-show="submitting" x-cloak>Deleting...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+{{end}}

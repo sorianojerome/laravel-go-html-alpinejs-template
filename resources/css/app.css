@@ -1,15 +1,164 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../views';
 @source '../js';
 
 @source not '../../storage';
 
-@source inline("flex items-center justify-between gap-1 rounded-md border border-gray-200 border-gray-300 border-gray-900 bg-gray-900 hover:bg-gray-50 px-3 py-1.5 text-sm text-white text-gray-400 text-gray-700");
+:root {
+    --background: #f4f5fa;
+    --foreground: #2e263d;
+    --card: #ffffff;
+    --card-foreground: #2e263d;
+    --popover: #ffffff;
+    --popover-foreground: #2e263d;
+    --primary: #8c57ff;
+    --primary-soft: #c6a7fe;
+    --primary-foreground: #ffffff;
+    --accent: #f0ebff;
+    --accent-foreground: #8c57ff;
+    --secondary: #f1f0f2;
+    --secondary-foreground: #2e263d;
+    --muted: #f1f0f2;
+    --muted-foreground: #6d6777;
+    --heading: #1a1426;
+    --subheading: #4a4459;
+    --success: #378200;
+    --warning: #9a6a00;
+    --info: #0077b6;
+    --destructive: #dc2f35;
+    --destructive-foreground: #ffffff;
+    --border: #e6e5e8;
+    --input: #d9d7dc;
+    --ring: #8c57ff;
+    --shadow-card: 0 4px 10px rgba(46, 38, 61, 0.08);
+}
 
-@theme {
+.dark {
+    --background: #28243d;
+    --foreground: #e7e3fc;
+    --card: #312d4b;
+    --card-foreground: #e7e3fc;
+    --popover: #312d4b;
+    --popover-foreground: #e7e3fc;
+    --accent: #3d3563;
+    --accent-foreground: #c6a7fe;
+    --secondary: #3a3653;
+    --secondary-foreground: #e7e3fc;
+    --muted: #3a3653;
+    --muted-foreground: #b4b0c8;
+    --heading: #f6f4ff;
+    --subheading: #cbc6de;
+    --success: #56ca00;
+    --warning: #ffb400;
+    --info: #16b1ff;
+    --destructive: #ff696d;
+    --border: #46425f;
+    --input: #4f4a6b;
+    --shadow-card: 0 4px 12px rgba(19, 17, 32, 0.35);
+}
+
+/* Kova Lite 11 runtime primary color presets */
+:root[data-theme-color='indigo'] {
+    --primary: #4f46e5;
+}
+:root[data-theme-color='blue'] {
+    --primary: #2563eb;
+}
+:root[data-theme-color='sky'] {
+    --primary: #0369a1;
+}
+:root[data-theme-color='teal'] {
+    --primary: #0f766e;
+}
+:root[data-theme-color='green'] {
+    --primary: #15803d;
+}
+:root[data-theme-color='gold'] {
+    --primary: #a16207;
+}
+:root[data-theme-color='orange'] {
+    --primary: #c2410c;
+}
+:root[data-theme-color='red'] {
+    --primary: #dc2626;
+}
+:root[data-theme-color='rose'] {
+    --primary: #e11d48;
+}
+:root[data-theme-color='brown'] {
+    --primary: #9c6644;
+}
+:root[data-theme-color='mono'] {
+    --primary: #18181b;
+}
+
+:root[data-theme-color] {
+    --primary-soft: color-mix(in oklab, var(--primary) 45%, #ffffff);
+    --primary-foreground: #ffffff;
+    --accent: color-mix(in oklab, var(--primary) 12%, #ffffff);
+    --accent-foreground: var(--primary);
+    --ring: var(--primary);
+}
+
+:root.dark[data-theme-color] {
+    --accent: color-mix(in oklab, var(--primary) 22%, #28243d);
+    --accent-foreground: var(--primary-soft);
+}
+
+:root.dark[data-theme-color='mono'] {
+    --primary: #f4f4f5;
+    --primary-soft: #a1a1aa;
+    --primary-foreground: #18181b;
+    --accent: rgba(255, 255, 255, 0.12);
+    --accent-foreground: #f4f4f5;
+    --ring: #e4e4e7;
+}
+
+@theme inline {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-soft: var(--primary-soft);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-heading: var(--heading);
+    --color-subheading: var(--subheading);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.kova-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+.kova-brand-panel {
+    background: linear-gradient(155deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 68%, #0f172a) 100%);
 }
