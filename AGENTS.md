@@ -1,6 +1,6 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with Go `html/template` views, Tailwind CSS, and Alpine.js (bundled via Vite).
 
 ## Project Layout
 
@@ -13,7 +13,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/views/` — Server-rendered Go `html/template` views and layouts.
+- `resources/js/alpine/` — Alpine.js TypeScript modules registered in `resources/js/app.ts`.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands
@@ -24,7 +25,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Format Go: `gofmt -w .`
 - Typecheck frontend: `npm run types:check`
 - Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Build frontend assets: `npm run build`
 
 ## Conventions
 
@@ -44,5 +45,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `laravel-go-html-alpinejs` — Building Go `html/template` views, Tailwind CSS v4 styles, Alpine.js modules, Vite assets, and handlers for views or Alpine.js JSON requests.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.

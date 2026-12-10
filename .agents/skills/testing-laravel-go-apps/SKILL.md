@@ -77,10 +77,10 @@ func TestUsersCanCreateAPost(t *testing.T) {
 
 ### Request Helpers
 
-- Web / Inertia forms: `client.Post("/posts", url.Values{...})` (validation failures redirect back with session errors).
-- JSON APIs: `client.GetJSON`, `client.PostJSON`, `client.PutJSON`, `client.PatchJSON`, `client.DeleteJSON`.
+- Web forms: `client.Post("/posts", url.Values{...})` (validation failures redirect back with session errors).
+- JSON / Alpine.js fetch endpoints: `client.GetJSON`, `client.PostJSON`, `client.PutJSON`, `client.PatchJSON`, `client.DeleteJSON`.
 - Auth: `client.ActingAs(&user)` for session auth; `.WithToken("...")` for bearer tokens.
-- Inertia assertions: `.AssertInertia("Posts/Index").AssertProp("posts", ...)` (see `docs/inertia.md#testing-pages`).
+- View assertions: `.AssertViewIs("posts.index")`, `.AssertViewHas("Posts")`, `.AssertSee(...)`.
 - Database assertions: `client.AssertDatabaseHas`, `AssertDatabaseMissing`, `AssertDatabaseCount`, `AssertModelExists`, `AssertModelMissing`, or query the model with `client.Context()`.
 
 ## 2. Database, Factories & Seeders

@@ -1,33 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel for Go — HTML Views + Tailwind CSS + Alpine.js Starter Template
 
-## About Laravel
+A full-stack [Laravel for Go](https://laravel.com/go/docs) (`go.laravel.com`) starter template using server-rendered Go `html/template` views, **Tailwind CSS v4**, and **Alpine.js** (bundled via Vite) instead of React + Inertia.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## What's Included
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- **Go `html/template` views** under `resources/views/` (`layout.html`, `welcome.html`).
+- **Tailwind CSS v4** configured in `resources/css/app.css` with `@source '../views';`.
+- **Alpine.js** bundled via Vite (`resources/js/app.ts`) with modular components under `resources/js/alpine/`.
+- **AI Agent Skills** aligned to this stack (`AGENTS.md` and `.agents/skills/laravel-go-html-alpinejs/`).
+- **Automated New-Project Installers** (`scripts/new-laravel-go.ps1` and `scripts/new-laravel-go.sh`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Creating a New Project
 
-## Learning Laravel
+### Windows (PowerShell)
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+```powershell
+# Clone locally and initialize a fresh Git repo:
+.\scripts\new-laravel-go.ps1 my-new-app
 
-## Code of Conduct
+# Or create a new GitHub repo from this template using GitHub CLI (gh):
+.\scripts\new-laravel-go.ps1 my-new-app -UseGh -Visibility private
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### macOS / Linux / Git Bash
 
-## Security Vulnerabilities
+```bash
+# Clone locally and initialize a fresh Git repo:
+./scripts/new-laravel-go.sh my-new-app
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Or create a new GitHub repo from this template using GitHub CLI (gh):
+./scripts/new-laravel-go.sh my-new-app --use-gh --visibility private
+```
+
+Each installer script:
+1. Clones `sorianojerome/laravel-go-html-alpinejs-template` (or creates a new repo via `gh repo create --template`).
+2. Copies `.env.example` to `.env`, sets `APP_NAME`, and generates `APP_KEY` (`go run . key:generate`).
+3. Updates `go.laravel.com` to `@latest` and runs `go mod tidy` (printing an upgrade notice if the version changed).
+4. Runs `npm install` and `npm run build`.
+5. Runs `go vet ./...` and `go test ./...`.
+
+## Local Development
+
+```powershell
+# Start Go server, queue worker, and Vite dev server
+npm run dev
+
+# Verification commands
+npm run types:check
+npm run check
+npm run build
+go vet ./...
+go test ./...
+```
 
 ## License
 
